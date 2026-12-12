@@ -86,7 +86,8 @@ Where to look for the rest:
    - a correction to something the Brain already holds → `propose_change`,
      with that entry and its full new wording, rather than a second entry
      beside it. The current version stands until a person approves the
-     change;
+     change. If Cerino does not offer `propose_change`, do not propose a
+     second entry: say the entry can be edited in Cerino, and give its link;
    - a person, organization, project or system not yet recorded →
      `propose_entity`. It stays proposed until an owner or manager confirms
      it;

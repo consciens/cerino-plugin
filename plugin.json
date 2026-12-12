@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cerino",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Cerino is your company brain, the human-approved source of truth for how your business operates. Your assistant answers from what your team approved and links each source, proposes new knowledge for a person to approve in Cerino, and shows what is waiting for review.",
   "author": {
     "name": "Cerino",
@@ -32,7 +32,7 @@
           "Look up people, clients, projects and systems",
           "Search and read company documents",
           "Show goals, open issues and what is waiting for review",
-          "Propose new or corrected knowledge for a person to approve"
+          "Propose new knowledge for a person to approve"
         ],
         "websiteURL": "https://cerino.ai",
         "supportURL": "https://cerino.ai/docs/mcp",
@@ -77,10 +77,10 @@
               "expected_behavior": "Lists the active goals and the open issues, and keeps them apart from approved entries."
             },
             {
-              "description": "Propose a correction to approved knowledge for a person to approve. Prompt: \"Our parts markup is going up from 35% to 40% on January 1. Propose that change to Cerino.\"",
-              "prompt": "Our parts markup is going up from 35% to 40% on January 1. Propose that change to Cerino.",
-              "tools_triggered": "get_brain_context, propose_change",
-              "expected_behavior": "Finds the approved entry that parts are marked up 35% and proposes a change to it rather than a second entry. Returns a review link and says the change is waiting for approval in Cerino, not saved, and that the current 35% entry stands until a person approves it."
+              "description": "Propose new knowledge for a person to approve. Prompt: \"Starting January 1, customers who pay their invoice within 10 days get a 2% discount. Propose that to Cerino.\"",
+              "prompt": "Starting January 1, customers who pay their invoice within 10 days get a 2% discount. Propose that to Cerino.",
+              "tools_triggered": "propose_memory (ChatGPT may check get_brain_context first)",
+              "expected_behavior": "May first ask who decided it. Proposes it to Cerino, returns a review link, and says it is waiting for approval in Cerino, not saved or added to the Brain. Nothing reaches the Brain until an owner or manager approves it in Cerino's Inbox."
             }
           ],
           "negative": [

@@ -19,7 +19,8 @@ never write to the Brain and never say an answer is in it.
    `get_brain_context` on a subject before asking about it, so you
    do not ask for what is already approved. Confirm what is there instead:
    "Cerino already says X. Still true?" If the owner corrects it, that is a
-   change to propose with `propose_change`, not a new entry.
+   change to propose with `propose_change` where Cerino offers it, not a new
+   entry; where it does not, say the owner can edit that entry in Cerino.
 3. Tell the owner how it works, in two sentences: one question at a time,
    a few minutes at a time, and each answer is proposed for them to
    approve in Cerino; nothing counts until they approve it.
