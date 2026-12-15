@@ -1,0 +1,33 @@
+name: add-to-board
+
+# Puts every new issue in this repository on the Cerino board
+# (https://github.com/orgs/consciens/projects/3), however it was filed: a form,
+# the API, the gh CLI or an agent. The issue forms add it too; this catches the
+# rest. Decision: control docs/decisions/2026-11-18-cerino-work-is-tracked-in-github-issues-on-one-board.md
+#
+# Needs the org secret CERINO_BOARD_TOKEN: a GitHub App token or fine-grained
+# token with read and write on organization projects. The default GITHUB_TOKEN
+# cannot reach an org project. Without the secret the job passes and says so.
+
+on:
+  issues:
+    types: [opened, transferred]
+
+permissions: {}
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    env:
+      BOARD_TOKEN: ${{ secrets.CERINO_BOARD_TOKEN }}
+    steps:
+      - name: Add the issue to the Cerino board
+        if: env.BOARD_TOKEN != ''
+        uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05 # v2.0.1
+        with:
+          project-url: https://github.com/orgs/consciens/projects/3
+          github-token: ${{ env.BOARD_TOKEN }}
+
+      - name: Say the token is missing
+        if: env.BOARD_TOKEN == ''
+        run: echo "::warning::CERINO_BOARD_TOKEN is not set, so this issue was not added to the Cerino board. An org admin adds it under Settings, Secrets and variables, Actions."
